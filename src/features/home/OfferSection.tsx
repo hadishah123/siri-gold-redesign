@@ -1,4 +1,4 @@
-export default function OffersSection() {
+export default function OfferSection() {
   return (
     <section className="rounded-[30px] bg-linear-to-r from-yellow-500 to-amber-600 p-8 text-white">
       <p className="text-sm uppercase">

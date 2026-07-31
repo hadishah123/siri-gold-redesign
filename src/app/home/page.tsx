@@ -7,7 +7,7 @@ import LiveTicker from "@/features/home/LiveTicker";
 import GoldRateCard from "@/features/home/GoldRateCard";
 import Categories from "@/features/home/Categories";
 import TrendingProducts from "@/features/home/TrendingProducts";
-import OffersSection from "@/features/home/OfferSection";
+import OfferSection from "@/features/home/OfferSection";
 import NewArrivals from "@/features/home/NewArrivals";
 
 export default function HomePage() {
@@ -26,7 +26,7 @@ export default function HomePage() {
 
         <TrendingProducts />
 
-        <OffersSection />
+        <OfferSection />
 
         <NewArrivals />
       </Container>
