@@ -8,18 +8,39 @@ export default function GoldPage() {
     <main className="min-h-screen bg-[#F7F5F2] pb-24">
       <Header />
 
-      <div className="mx-auto max-w-7xl px-4 py-6">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold">
+      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6">
+        {/* Header */}
+        <div className="mb-5 flex items-center justify-between sm:mb-6">
+          <h1 className="text-xl font-bold sm:text-2xl">
             Gold Collection
-          </h2>
+          </h1>
 
-          <button className="font-semibold text-[#C9A227]">
+          <button
+            className="
+              text-sm
+              font-semibold
+              text-[#C9A227]
+              transition
+              hover:text-[#b8941d]
+              sm:text-base
+            "
+          >
             View All
           </button>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Products */}
+        <div
+          className="
+            grid
+            grid-cols-2
+            gap-3
+            sm:grid-cols-2
+            sm:gap-5
+            lg:grid-cols-3
+            xl:grid-cols-4
+          "
+        >
           {products.map((item) => (
             <ProductCard
               key={item.id}

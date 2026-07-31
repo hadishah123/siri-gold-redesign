@@ -21,11 +21,19 @@ export default function ProductCard({ product }: Props) {
 
   return (
     <motion.div
-      whileHover={{ y: -8 }}
+      whileHover={{ y: -6 }}
       transition={{ duration: 0.25 }}
-      className="overflow-hidden rounded-3xl bg-white shadow-md hover:shadow-xl"
+      className="
+        overflow-hidden
+        rounded-2xl
+        bg-white
+        shadow-md
+        transition
+        hover:shadow-xl
+        sm:rounded-3xl
+      "
     >
-      {/* Image */}
+      {/* Product Image */}
       <div className="relative">
         <Link href={`/product/${product.id}`}>
           <div className="relative aspect-square overflow-hidden">
@@ -33,66 +41,133 @@ export default function ProductCard({ product }: Props) {
               src={product.image}
               alt={product.name}
               fill
-              className="object-cover transition duration-500 hover:scale-105"
+              sizes="(max-width: 640px) 50vw, 25vw"
+              className="
+                object-cover
+                transition
+                duration-500
+                hover:scale-105
+              "
             />
           </div>
         </Link>
 
-        {/* Wishlist */}
+        {/* Wishlist Button */}
         <button
           onClick={() => {
             toggle(product.id);
 
             toast.success(
-              liked ? "Removed from Wishlist" : "Added to Wishlist",
+              liked
+                ? "Removed from Wishlist"
+                : "Added to Wishlist"
             );
           }}
-          className="absolute right-3 top-3 rounded-full bg-white p-2 shadow-lg"
+          className="
+            absolute
+            right-2
+            top-2
+            rounded-full
+            bg-white
+            p-2
+            shadow-lg
+            sm:right-3
+            sm:top-3
+          "
         >
           <Heart
             size={18}
-            className={liked ? "fill-red-500 text-red-500" : "text-gray-600"}
+            className={
+              liked
+                ? "fill-red-500 text-red-500"
+                : "text-gray-600"
+            }
           />
         </button>
 
         {/* New Badge */}
         {product.isNew && (
-          <span className="absolute left-3 top-3 rounded-full bg-green-500 px-3 py-1 text-xs font-semibold text-white">
+          <span
+            className="
+              absolute
+              left-2
+              top-2
+              rounded-full
+              bg-green-500
+              px-2
+              py-1
+              text-[10px]
+              font-semibold
+              text-white
+              sm:left-3
+              sm:top-3
+              sm:px-3
+              sm:text-xs
+            "
+          >
             NEW
           </span>
         )}
       </div>
 
-      {/* Content */}
-      <div className="space-y-3 p-4">
+      {/* Product Info */}
+      <div className="space-y-2 p-3 sm:space-y-3 sm:p-4">
         <Link href={`/product/${product.id}`}>
-          <h3 className="line-clamp-2 text-lg font-semibold hover:text-[#C9A227]">
+          <h3
+            className="
+              line-clamp-2
+              text-sm
+              font-semibold
+              hover:text-[#C9A227]
+              sm:text-lg
+            "
+          >
             {product.name}
           </h3>
         </Link>
 
         {/* Rating */}
         <div className="flex items-center gap-1">
-          <Star size={16} className="fill-yellow-400 text-yellow-400" />
-          <span className="text-sm font-medium">{product.rating}</span>
+          <Star
+            size={14}
+            className="fill-yellow-400 text-yellow-400 sm:h-4 sm:w-4"
+          />
+
+          <span className="text-xs font-medium sm:text-sm">
+            {product.rating}
+          </span>
         </div>
 
-        {/* Price */}
+        {/* Price + Cart */}
         <div className="flex items-center justify-between">
-          <span className="text-xl font-bold text-[#C9A227]">
+          <span
+            className="
+              text-base
+              font-bold
+              text-[#C9A227]
+              sm:text-xl
+            "
+          >
             ₹{product.price.toLocaleString("en-IN")}
           </span>
 
           <button
-  onClick={() => {
-    addToCart(product.id);
-
-    toast.success("Added to Cart");
-  }}
-  className="rounded-xl bg-[#C9A227] p-3 text-white transition hover:bg-[#b8941d]"
->
-  <ShoppingCart size={18} />
-</button>
+            onClick={() => {
+              addToCart(product.id);
+              toast.success("Added to Cart");
+            }}
+            className="
+              rounded-xl
+              bg-[#C9A227]
+              p-2
+              text-white
+              transition
+              hover:bg-[#b8941d]
+              sm:p-3
+            "
+          >
+            <ShoppingCart size={16} className="sm:h-4.5 sm:w-4.5" />
+          </button>
         </div>
       </div>
     </motion.div>
