@@ -31,7 +31,7 @@ export default function CartPage() {
   const making = subtotal * 0.02;
 
   return (
-    <main className="min-h-screen bg-[#F7F5F2]">
+    <main className="min-h-screen bg-[#F7F5F2] pb-24">
       <Header />
 
       <Container className="py-8 pb-28">

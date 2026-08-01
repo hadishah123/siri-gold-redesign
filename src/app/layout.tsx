@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+
 import "./globals.css";
+import AppBackground from "@/components/layout/AppBackground";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,8 +30,12 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-screen bg-[#F7F5F2] text-gray-900">
-        {children}
+      <body className="relative min-h-screen overflow-x-hidden text-gray-900">
+        <AppBackground />
+
+        <div className="relative z-10">
+          {children}
+        </div>
 
         <Toaster
           position="bottom-center"

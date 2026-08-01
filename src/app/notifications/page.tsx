@@ -13,7 +13,7 @@ export default function NotificationsPage() {
 
         <section className="rounded-3xl bg-white p-6 shadow-md">
           <p className="text-gray-600">
-            Content coming soon...
+            No Notifications available at the moment.
           </p>
         </section>
       </div>

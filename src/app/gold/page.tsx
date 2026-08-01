@@ -5,7 +5,7 @@ import Header from "@/components/layout/Header";
 
 export default function GoldPage() {
   return (
-    <main className="min-h-screen bg-[#F7F5F2] pb-24">
+    <main className="min-h-screen pb-24">
       <Header />
 
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6">

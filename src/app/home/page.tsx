@@ -12,7 +12,7 @@ import NewArrivals from "@/features/home/NewArrivals";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#F7F5F2]">
+    <main className="min-h-screen">
       <Header />
 
       <Container className="space-y-10 py-6 pb-28 lg:pb-10">
